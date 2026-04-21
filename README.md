@@ -84,7 +84,6 @@ Creation rapide d'une session a partir de la campagne active.
 ### Documentation
 - Guide utilisateur FR: [docs/13_guide_utilisateur_fr.md](docs/13_guide_utilisateur_fr.md)
 - Guide utilisateur EN: [docs/14_user_guide_en.md](docs/14_user_guide_en.md)
-- Guide developpement: [docs/04_readme_dev.md](docs/04_readme_dev.md)
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Checklist store / release: [docs/15_checklist_publication_obsidian.md](docs/15_checklist_publication_obsidian.md)
 
@@ -170,6 +169,5 @@ Quick session creation from the active campaign.
 ### Documentation
 - User guide FR: [docs/13_guide_utilisateur_fr.md](docs/13_guide_utilisateur_fr.md)
 - User guide EN: [docs/14_user_guide_en.md](docs/14_user_guide_en.md)
-- Development guide: [docs/04_readme_dev.md](docs/04_readme_dev.md)
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Store / release checklist: [docs/15_checklist_publication_obsidian.md](docs/15_checklist_publication_obsidian.md)
