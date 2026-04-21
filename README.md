@@ -1,73 +1,175 @@
-# Obsidian JDR Plugin
+# JDR Campaigns
 
-[FR](#français) | [EN](#english)
+[Français](#francais) | [English](#english)
 
-## Français
+## Francais
 
-### État actuel
-Version publique : **0.5.0**
+JDR Campaigns est un plugin Obsidian pour suivre une campagne JDR avec des notes Markdown lisibles, structurees et faciles a retrouver en partie.
 
-Ce plugin sert à suivre une campagne JDR dans Obsidian en gardant les fiches en Markdown.
+### Ce que fait la V1
+- campagne active avec reprise rapide du contexte;
+- sessions pensees comme journal central de campagne;
+- creation contextuelle de fiches `PNJ`, `PJ`, `Lieu`, `Objet`, `Quete`, `Faction` et `Relation`;
+- recherche laterale rapide dans la campagne active;
+- suggestions et contexte actif a partir du frontmatter, de l'historique et des liens detects;
+- historique structure dans les notes;
+- gestion minimale des categories et synonymes;
+- detection douce des doublons PNJ avec fusion manuelle;
+- hierarchie de lieux et rangement automatique par campagne;
+- canvases simples generes a la demande.
 
-La version 0.5.0 couvre déjà une base utilisable en partie, mais le projet est encore en développement.
+### Philosophie
+- Markdown-first: les notes `.md` restent la source de verite.
+- YAML court et stable: le frontmatter sert le contexte, pas une base opaque.
+- Session-first: la campagne se suit d'abord par ses sessions.
+- Local-first: aucune dependance a un service externe pour utiliser le plugin.
 
-### Ce qui fonctionne actuellement
-- recherche rapide de fiches JDR ;
-- création de fiches `PNJ`, `PJ`, `Lieu`, `Objet` et `Quête` selon le contexte ;
-- panneau latéral avec recherche, actions rapides, contexte actif et suggestions ;
-- historique structuré dans les fiches ;
-- gestion simple des catégories ;
-- détection de doublons avec fusion manuelle des PNJ ;
-- hiérarchie de lieux ;
-- campagne active ;
-- bloc de personnages joueurs avec ressources ;
-- génération simple de canvases à la demande.
+### Installation
 
-### Installation manuelle
-1. Télécharge `manifest.json`, `main.js` et `styles.css` depuis la release GitHub `v0.5.0`.
-2. Crée ce dossier dans ton vault Obsidian :
-   `Vault/.obsidian/plugins/obsidian-jdr-plugin/`
-3. Copie les trois fichiers dedans.
-4. Redémarre Obsidian, ou recharge les plugins communautaires.
-5. Active **Obsidian JDR Plugin** dans les plugins communautaires.
+#### Community Plugins
+Quand la fiche Community Plugins sera publiee, cherche `JDR Campaigns` dans Obsidian puis active le plugin.
 
-### Installation avec BRAT
-1. Installe le plugin communautaire **BRAT**.
-2. Dans BRAT, ajoute le dépôt GitHub du plugin.
-3. Installe la version proposée par BRAT.
-4. Active **Obsidian JDR Plugin** dans les plugins communautaires.
+#### Release GitHub
+1. Telecharge `manifest.json`, `main.js` et `styles.css` depuis la release `1.0.0`.
+2. Cree le dossier `Vault/.obsidian/plugins/jdr-campaigns/`.
+3. Copie les fichiers dedans.
+4. Recharge les plugins communautaires dans Obsidian.
+5. Active `JDR Campaigns`.
+
+#### BRAT
+1. Installe le plugin communautaire BRAT.
+2. Ajoute le depot GitHub `Idao-dev/obsidian-jdr-plugin`.
+3. Installe la derniere release proposee.
+4. Active `JDR Campaigns`.
+
+### Quick start
+1. Ouvre le panneau JDR.
+2. Cree ou choisis une campagne.
+3. Cree une session pour ton prochain temps de jeu.
+4. Ajoute ou cree les fiches utiles depuis le contexte actif.
+5. Reviens ensuite par la session, la recherche ou les suggestions.
+
+### Captures
+![Choix de campagne](assets/screenshots/campaigns.png)
+Choix et entree dans une campagne depuis le panneau lateral.
+
+![Panneau lateral actif](assets/screenshots/panel-01.png)
+Campagne active, actions rapides, contexte et suggestions.
+
+![Creation de campagne](assets/screenshots/create-campaign.png)
+Creation initiale de campagne avec session et lieu de depart.
+
+![Creation de session](assets/screenshots/create-session.png)
+Creation rapide d'une session a partir de la campagne active.
+
+### Structure des donnees
+- `.md`: fiches et source de verite metier;
+- `.canvas`: vues derivees a la demande;
+- `data.json`: settings, cache reconstruit et profils PJ par campagne.
+
+### Disclosures
+- local only: oui;
+- acces reseau: non;
+- telemetrie / analytics: non;
+- compte externe requis: non;
+- licence: MIT;
+- code source: [Idao-dev/obsidian-jdr-plugin](https://github.com/Idao-dev/obsidian-jdr-plugin)
+
+### Limites connues de la V1
+- les actions PNJ `Ajouter relation` et `Changer lieu courant` restent hors V1;
+- la fusion manuelle est limitee aux doublons PNJ;
+- les canvases restent volontairement simples;
+- la compatibilite mobile n'est pas revendiquee dans cette release `1.0.0` faute de smoke test mobile rejoue avant publication.
+
+### Documentation
+- Guide utilisateur FR: [docs/13_guide_utilisateur_fr.md](docs/13_guide_utilisateur_fr.md)
+- Guide utilisateur EN: [docs/14_user_guide_en.md](docs/14_user_guide_en.md)
+- Guide developpement: [docs/04_readme_dev.md](docs/04_readme_dev.md)
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+- Checklist store / release: [docs/15_checklist_publication_obsidian.md](docs/15_checklist_publication_obsidian.md)
 
 ## English
 
-### Current status
-Public version: **0.5.0**
+JDR Campaigns is an Obsidian plugin for tracking tabletop RPG campaigns with readable, structured, Markdown-first notes that stay useful during play.
 
-This plugin is meant to help manage a tabletop RPG campaign in Obsidian while keeping notes as plain Markdown files.
+### What V1 ships
+- active campaign scope with quick context recovery;
+- session-first campaign flow;
+- contextual creation of `NPC`, `PC`, `Place`, `Item`, `Quest`, `Faction`, and `Relation` notes;
+- fast sidebar search scoped to the active campaign;
+- active context and suggestions built from frontmatter, recent history, and detected links;
+- structured history written directly into notes;
+- lightweight category and synonym management;
+- soft NPC duplicate detection with manual merge;
+- place hierarchy and campaign-based storage migration;
+- simple on-demand canvases.
 
-Version 0.5.0 is already usable for real sessions, but the project is still under active development.
+### Principles
+- Markdown-first: `.md` notes remain the source of truth.
+- Short stable YAML: frontmatter supports context instead of becoming a hidden database.
+- Session-first: campaigns are primarily followed through sessions.
+- Local-first: no external service is required to use the plugin.
 
-### What currently works
-- fast search for RPG notes;
-- context-based creation of `npc`, `pc`, `place`, `item`, and `quest` notes;
-- sidebar with search, quick actions, active context, and suggestions;
-- structured history stored directly in notes;
-- simple category management;
-- duplicate detection with manual NPC merge;
-- place hierarchy;
-- active campaign handling;
-- player character panel with tracked resources;
-- simple on-demand canvas generation.
+### Installation
 
-### Manual installation
-1. Download `manifest.json`, `main.js`, and `styles.css` from the GitHub release `v0.5.0`.
-2. Create this folder in your Obsidian vault:
-   `Vault/.obsidian/plugins/obsidian-jdr-plugin/`
-3. Copy the three files into it.
-4. Restart Obsidian, or reload community plugins.
-5. Enable **Obsidian JDR Plugin** in community plugins.
+#### Community Plugins
+Once the store listing is live, search for `JDR Campaigns` inside Obsidian Community Plugins and enable it.
 
-### Install with BRAT
-1. Install the **BRAT** community plugin.
-2. Add the plugin GitHub repository in BRAT.
-3. Install the version offered by BRAT.
-4. Enable **Obsidian JDR Plugin** in community plugins.
+#### GitHub release
+1. Download `manifest.json`, `main.js`, and `styles.css` from release `1.0.0`.
+2. Create `Vault/.obsidian/plugins/jdr-campaigns/`.
+3. Copy the files into that folder.
+4. Reload community plugins in Obsidian.
+5. Enable `JDR Campaigns`.
+
+#### BRAT
+1. Install the BRAT community plugin.
+2. Add the GitHub repository `Idao-dev/obsidian-jdr-plugin`.
+3. Install the latest release offered by BRAT.
+4. Enable `JDR Campaigns`.
+
+### Quick start
+1. Open the JDR sidebar.
+2. Create or select a campaign.
+3. Create a session for your next play block.
+4. Add or create linked notes from the active context.
+5. Resume later through sessions, search, or suggestions.
+
+### Screenshots
+![Campaign picker](assets/screenshots/campaigns.png)
+Select and enter a campaign from the sidebar.
+
+![Active sidebar](assets/screenshots/panel-01.png)
+Active campaign scope with quick actions, context, and suggestions.
+
+![Create campaign](assets/screenshots/create-campaign.png)
+Initial campaign creation with an optional first session and starting place.
+
+![Create session](assets/screenshots/create-session.png)
+Quick session creation from the active campaign.
+
+### Data layout
+- `.md`: notes and main source of truth;
+- `.canvas`: derived views generated on demand;
+- `data.json`: settings, rebuildable cache, and per-campaign PC sheet profiles.
+
+### Disclosures
+- local only: yes;
+- network access: no;
+- telemetry / analytics: no;
+- external account required: no;
+- license: MIT;
+- source code: [Idao-dev/obsidian-jdr-plugin](https://github.com/Idao-dev/obsidian-jdr-plugin)
+
+### Known V1 limits
+- NPC quick actions `Add relation` and `Change current place` are still outside V1;
+- manual merge is limited to NPC duplicates;
+- canvases intentionally stay simple;
+- mobile compatibility is not claimed for `1.0.0` because a mobile smoke test has not been replayed before release.
+
+### Documentation
+- User guide FR: [docs/13_guide_utilisateur_fr.md](docs/13_guide_utilisateur_fr.md)
+- User guide EN: [docs/14_user_guide_en.md](docs/14_user_guide_en.md)
+- Development guide: [docs/04_readme_dev.md](docs/04_readme_dev.md)
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+- Store / release checklist: [docs/15_checklist_publication_obsidian.md](docs/15_checklist_publication_obsidian.md)
